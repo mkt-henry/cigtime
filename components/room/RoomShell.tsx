@@ -19,6 +19,7 @@ import {
 } from "@/lib/constants";
 import { Picker } from "./Picker";
 import { ShareCard } from "./ShareCard";
+import { InviteFriends } from "./InviteFriends";
 import { scrubMessage, validateMessage } from "@/lib/filters";
 import { t, type Lang } from "@/lib/i18n";
 import { createNickname } from "@/lib/nickname";
@@ -772,6 +773,10 @@ export function RoomShell({ room }: { room: Room }) {
             {minutes}:{seconds}
           </div>
         </div>
+      </div>
+
+      <div className="absolute inset-x-0 top-[132px] z-20 sm:top-[84px]">
+        <InviteFriends lang={lang} roomSlug={room.slug} onShare={trackShare} />
       </div>
 
       {/* Progress bar */}
